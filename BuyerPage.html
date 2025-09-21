@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyers Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" href="HomePage.html">The Stableyard Exchange</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="HomePage.html">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="BuyerPage.html">Buyers Market</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="SellerPage.html">Sellers Hub</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    <div class="container mt-5">
+        <h1>Buyers Page</h1>
+        
+        <!-- List to Display Horses -->
+        <h2>Available Horses</h2>
+        <ul id="horse-list" class="list-group"></ul>
+    </div>
+    <script>
+        const apiUrl = 'http://localhost:3000/horses';
+
+        // Fetch and display horses
+        async function getHorses() {
+            const response = await fetch(apiUrl);
+            const horses = await response.json();
+
+            const horseList = document.getElementById('horse-list');
+            horseList.innerHTML = ''; // Clear the list
+
+            horses.forEach((horse) => {
+                const listItem = document.createElement('li');
+                listItem.className = 'list-group-item';
+                listItem.innerHTML = `
+                    <span>${horse.name} - ${horse.owner} (${horse.location}) - $${horse.price}</span>
+                `;
+                horseList.appendChild(listItem);
+            });
+        }
+
+        
+        getHorses();
+    </script>
+</body>
+</html>
